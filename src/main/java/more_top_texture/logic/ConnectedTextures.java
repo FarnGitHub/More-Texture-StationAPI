@@ -331,48 +331,53 @@ public class ConnectedTextures {
         public int getTexture(BlockView view, int x, int y, int z, int side) {
             byte texture = 0;
             boolean[] b = new boolean[]{this.isShouldBeConnected(view, x - 1, y, z, side), this.isShouldBeConnected(view, x + 1, y, z, side), this.isShouldBeConnected(view, x, y, z + 1, side), this.isShouldBeConnected(view, x, y, z - 1, side)};
-            if(side <= 1) {
-                return -1;
-            } else if(side == 2) {
-                if(!b[0] && !b[1]) {
-                    texture = 15;
-                } else if(b[0] && !b[1]) {
-                    texture = 12;
-                } else if(!b[0] && b[1]) {
-                    texture = 14;
-                } else if(b[0] && b[1]) {
-                    texture = 13;
-                }
-            } else if(side == 3) {
-                if(!b[0] && !b[1]) {
-                    texture = 15;
-                } else if(b[0] && !b[1]) {
-                    texture = 14;
-                } else if(!b[0] && b[1]) {
-                    texture = 12;
-                } else if(b[0] && b[1]) {
-                    texture = 13;
-                }
-            } else if(side == 4) {
-                if(!b[2] && !b[3]) {
-                    texture = 15;
-                } else if(b[2] && !b[3]) {
-                    texture = 12;
-                } else if(!b[2] && b[3]) {
-                    texture = 14;
-                } else if(b[2] && b[3]) {
-                    texture = 13;
-                }
-            } else if(side == 5) {
-                if(!b[2] && !b[3]) {
-                    texture = 15;
-                } else if(b[2] && !b[3]) {
-                    texture = 14;
-                } else if(!b[2] && b[3]) {
-                    texture = 12;
-                } else if(b[2] && b[3]) {
-                    texture = 13;
-                }
+            switch(side) {
+                case 2:
+                    if(!b[0] && !b[1]) {
+                        texture = 15;
+                    } else if(b[0] && !b[1]) {
+                        texture = 12;
+                    } else if(!b[0] && b[1]) {
+                        texture = 14;
+                    } else if(b[0] && b[1]) {
+                        texture = 13;
+                    }
+                    break;
+                case 3:
+                    if(!b[0] && !b[1]) {
+                        texture = 15;
+                    } else if(b[0] && !b[1]) {
+                        texture = 14;
+                    } else if(!b[0] && b[1]) {
+                        texture = 12;
+                    } else if(b[0] && b[1]) {
+                        texture = 13;
+                    }
+                    break;
+                case 4:
+                    if(!b[2] && !b[3]) {
+                        texture = 15;
+                    } else if(b[2] && !b[3]) {
+                        texture = 12;
+                    } else if(!b[2] && b[3]) {
+                        texture = 14;
+                    } else if(b[2] && b[3]) {
+                        texture = 13;
+                    }
+                    break;
+                case 5:
+                    if(!b[2] && !b[3]) {
+                        texture = 15;
+                    } else if(b[2] && !b[3]) {
+                        texture = 14;
+                    } else if(!b[2] && b[3]) {
+                        texture = 12;
+                    } else if(b[2] && b[3]) {
+                        texture = 13;
+                    }
+                    break;
+                default:
+                    return -1;
             }
 
             return MoreTexture.ctmTextures[texture];
