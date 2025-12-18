@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "more_top_texture.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MixinBlockStub",
+    "MixinWoodenLogBlock",
+    "MixinDoubleChest",
+    "MixinGlassBlock",
+    "MixinBookShelf",
+    "MixinSandStone"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

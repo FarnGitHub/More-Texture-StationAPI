@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "more_texture",
+  "version": "${version}",
+
+  "name": "More Texture",
+  "description": "More texture to several block",
+  "authors": [
+    "farnfarn02"
+  ],
+  "license": "MIT",
+  "icon": "assets/more_texture/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "stationapi:event_bus_client": [
+      "more_top_texture.MoreTexture"
+    ],
+    "gcapi3": [
+      "more_top_texture.Config"
+    ],
+    "gcapi3:presave": [
+      "more_top_texture.ReloadWorldListener"
+    ]
+  },
+  "mixins": [
+    "more_texture.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.0.0-beta.7.3"
+  }
+}
