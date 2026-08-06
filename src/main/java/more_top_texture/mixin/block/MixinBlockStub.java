@@ -1,4 +1,4 @@
-package more_top_texture.mixin;
+package more_top_texture.mixin.block;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

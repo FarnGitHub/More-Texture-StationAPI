@@ -16,10 +16,10 @@
       "more_top_texture.MoreTexture"
     ],
     "gcapi3": [
-      "more_top_texture.Config"
+      "more_top_texture.config.Config"
     ],
     "gcapi3:presave": [
-      "more_top_texture.ReloadWorldListener"
+      "more_top_texture.config.ReloadWorldListener"
     ]
   },
   "mixins": [

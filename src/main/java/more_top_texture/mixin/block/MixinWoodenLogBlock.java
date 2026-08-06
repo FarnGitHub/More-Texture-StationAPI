@@ -1,4 +1,4 @@
-package more_top_texture.mixin;
+package more_top_texture.mixin.block;
 
 import more_top_texture.MoreTexture;
 import net.minecraft.block.LogBlock;

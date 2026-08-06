@@ -1,6 +1,6 @@
 package more_top_texture.logic;
 
-import more_top_texture.Config;
+import more_top_texture.config.Config;
 import more_top_texture.MoreTexture;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.BlockView;

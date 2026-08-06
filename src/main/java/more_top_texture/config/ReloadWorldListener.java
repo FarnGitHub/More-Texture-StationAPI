@@ -1,4 +1,4 @@
-package more_top_texture;
+package more_top_texture.config;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.glasslauncher.mods.gcapi3.api.PreConfigSavedListener;

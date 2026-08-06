@@ -1,9 +1,10 @@
-package more_top_texture;
+package more_top_texture.atlas;
 
 import com.google.common.collect.ImmutableList;
 import it.unimi.dsi.fastutil.ints.*;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import it.unimi.dsi.fastutil.objects.ReferenceList;
+import more_top_texture.MoreTexture;
 import net.modificationstation.stationapi.api.client.texture.SpritesheetHelper;
 import net.modificationstation.stationapi.api.client.texture.atlas.Atlas;
 import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
@@ -13,7 +14,7 @@ import net.modificationstation.stationapi.api.util.Identifier;
 
 import java.util.List;
 
-public class CTMAtlas implements SpritesheetHelper {
+public class CTMAtlas {
 	private static final Int2ReferenceMap<Identifier> sprites = new Int2ReferenceOpenHashMap<>();
 	private static final ReferenceList<UnstitchAtlasSource.Region> regions = new ReferenceArrayList<>();
 	private static final Int2IntMap BLOCK_INDEXES = new Int2IntOpenHashMap();
@@ -42,7 +43,7 @@ public class CTMAtlas implements SpritesheetHelper {
 
 		ExpandableAtlas blockAtlas = Atlases.getTerrain();
 
-		ImmutableList<Atlas.Sprite> blockSprites = blockAtlas.addSpritesheet(16, new CTMAtlas());
+		ImmutableList<Atlas.Sprite> blockSprites = blockAtlas.addSpritesheet(16, Helper.INSTANCE);
 
 		for (int i = 0; i < blockSprites.size(); i++) {
 			BLOCK_INDEXES.put(i, blockSprites.get(i).index);
@@ -53,13 +54,20 @@ public class CTMAtlas implements SpritesheetHelper {
 		return BLOCK_INDEXES.getOrDefault(index, 0);
 	}
 
-	@Override
-	public Identifier generateIdentifier(int textureIndex) {
-		return sprites.get(textureIndex);
-	}
+	static class Helper implements SpritesheetHelper {
+		public static final Helper INSTANCE = new Helper();
 
-	@Override
-	public IntIntPair getResolutionMultiplier(int textureIndex) {
-		return SpritesheetHelper.DEFAULT_RESOLUTION_MULTIPLIER;
+		private Helper() {
+		}
+
+		@Override
+		public Identifier generateIdentifier(int textureIndex) {
+			return sprites.get(textureIndex);
+		}
+
+		@Override
+		public IntIntPair getResolutionMultiplier(int textureIndex) {
+			return SpritesheetHelper.DEFAULT_RESOLUTION_MULTIPLIER;
+		}
 	}
 }

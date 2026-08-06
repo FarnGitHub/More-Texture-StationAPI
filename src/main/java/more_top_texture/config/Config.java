@@ -1,4 +1,4 @@
-package more_top_texture;
+package more_top_texture.config;
 
 import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
 import net.glasslauncher.mods.gcapi3.api.ConfigRoot;

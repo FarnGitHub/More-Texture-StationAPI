@@ -1,5 +1,7 @@
 package more_top_texture;
 
+import more_top_texture.atlas.CTMAtlas;
+import more_top_texture.config.Config;
 import more_top_texture.logic.ConnectedTextures;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
