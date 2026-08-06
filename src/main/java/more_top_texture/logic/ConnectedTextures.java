@@ -38,13 +38,13 @@ public class ConnectedTextures {
                 int blockId = this.id;
                 boolean[] shouldConnected = new boolean[]{this.isShouldBeConnected(view, x - 1, y, z, blockId), this.isShouldBeConnected(view, x + 1, y, z, blockId), this.isShouldBeConnected(view, x, y, z + 1, blockId), this.isShouldBeConnected(view, x, y, z - 1, blockId)};
                 if(shouldConnected[0]) {
-                    return MoreTexture.doubleChestTopTexture[1];
+                    return MoreTexture.ctmTextures[61];
                 } else if(shouldConnected[1]) {
-                    return MoreTexture.doubleChestTopTexture[0];
+                    return MoreTexture.ctmTextures[60];
                 } else if(shouldConnected[2]) {
-                    return MoreTexture.doubleChestTopTexture[2];
+                    return MoreTexture.ctmTextures[62];
                 } else if(shouldConnected[3]) {
-                    return MoreTexture.doubleChestTopTexture[3];
+                    return MoreTexture.ctmTextures[63];
                 }
             }
             return -1;

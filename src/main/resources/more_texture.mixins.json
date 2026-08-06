@@ -9,7 +9,8 @@
     "MixinDoubleChest",
     "MixinGlassBlock",
     "MixinBookShelf",
-    "MixinSandStone"
+    "MixinSandStone",
+    "MixinAtlasLoader"
   ],
   "injectors": {
     "defaultRequire": 1
