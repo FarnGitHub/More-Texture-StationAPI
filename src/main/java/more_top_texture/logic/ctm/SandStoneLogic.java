@@ -22,9 +22,4 @@ public class SandStoneLogic extends BaseLogic {
     public boolean isEnabled() {
         return !gcapi || Config.instance.sandStoneEnabled;
     }
-
-    @Override
-    public int getTexture(int side, int meta) {
-        return -1;
-    }
 }
