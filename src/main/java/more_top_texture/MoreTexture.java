@@ -1,19 +1,22 @@
 package more_top_texture;
 
 import more_top_texture.atlas.CTMAtlas;
-import more_top_texture.config.Config;
-import more_top_texture.logic.ConnectedTextures;
+import more_top_texture.logic.*;
+import more_top_texture.logic.ctm.BookShelfLogic;
+import more_top_texture.logic.ctm.ChestLogic;
+import more_top_texture.logic.ctm.GlassLogic;
+import more_top_texture.logic.ctm.SandStoneLogic;
 import net.mine_diver.unsafeevents.listener.EventListener;
+import net.minecraft.block.Block;
 import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
-import net.modificationstation.stationapi.api.client.texture.atlas.AtlasSource;
-import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
-import net.modificationstation.stationapi.api.client.texture.atlas.ExpandableAtlas;
-import net.modificationstation.stationapi.api.client.texture.atlas.UnstitchAtlasSource;
+import net.modificationstation.stationapi.api.client.texture.atlas.*;
+import net.modificationstation.stationapi.api.event.init.InitFinishedEvent;
 import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
 import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.Namespace;
 import net.modificationstation.stationapi.api.util.Null;
 
+@SuppressWarnings("unused")
 public class MoreTexture {
 
     @Entrypoint.Namespace
@@ -23,31 +26,23 @@ public class MoreTexture {
 
     public static int birchTexture;
 
-    public static int[] doubleChestTopTexture = new int[4];
-    public static int[] ctmTextures = new int[256];
-
     public static AtlasSource source;
 
-    @SuppressWarnings("all")
-    @EventListener(numPriority = 10)
+    @EventListener()
     public void registerTextures(TextureRegisterEvent event) {
-        ExpandableAtlas terrainAtlas = Atlases.getTerrain();
-        spruceTexture = terrainAtlas.addTexture(NAMESPACE.id("block/log_spruce_top")).index;
-        birchTexture = terrainAtlas.addTexture(NAMESPACE.id("block/log_birch_top")).index;
-        for(int index = 0; index < doubleChestTopTexture.length; ++index) {
-            doubleChestTopTexture[index] = terrainAtlas.addTexture(NAMESPACE.id("block/doublechest_top" + (index + 1))).index;
-        }
+        ExpandableAtlas atlas = Atlases.getTerrain();
+        spruceTexture = textureIndexOf(atlas, "block/log_spruce_top");
+        birchTexture = textureIndexOf(atlas, "block/log_birch_top");
         CTMAtlas.registerTextures();
-        for(int index = 0; index < ctmTextures.length; ++index) {
-            ctmTextures[index] = CTMAtlas.getTextureIndex(index);
-        }
     }
 
-    public static boolean woodenTexture() {
-        if(ConnectedTextures.gcapi) {
-            return Config.instance.woodEnabled;
-        }
-        return true;
+    @EventListener
+    public void registerCTM(InitFinishedEvent event) {
+        Block.GLASS.ctm_setLogic(new GlassLogic(Block.GLASS));
+        Block.CHEST.ctm_setLogic(new ChestLogic(Block.CHEST));
+        Block.BOOKSHELF.ctm_setLogic(new BookShelfLogic(Block.BOOKSHELF));
+        Block.SANDSTONE.ctm_setLogic(new SandStoneLogic(Block.SANDSTONE));
+        Block.LOG.ctm_setLogic(new LogTopLogic(Block.LOG));
     }
 
     public static AtlasSource getSource() {
@@ -56,5 +51,9 @@ public class MoreTexture {
             source = new UnstitchAtlasSource(Identifier.of("/ctm.png"), CTMAtlas.getRegions(), 16, 16);
         }
         return source;
+    }
+
+    private static int textureIndexOf(ExpandableAtlas atlas, String id) {
+        return atlas.addTexture(NAMESPACE.id(id)).index;
     }
 }

@@ -1,0 +1,3 @@
+classTweaker v1 named
+
+transitive-inject-interface net/minecraft/block/Block more_top_texture/impl/CTMBlockImpl
