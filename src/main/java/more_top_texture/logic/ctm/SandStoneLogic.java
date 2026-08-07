@@ -1,6 +1,7 @@
 package more_top_texture.logic.ctm;
 
 import more_top_texture.atlas.CTMAtlas;
+import more_top_texture.config.Config;
 import more_top_texture.logic.BaseLogic;
 import net.minecraft.block.Block;
 import net.minecraft.world.BlockView;
@@ -19,6 +20,11 @@ public class SandStoneLogic extends BaseLogic {
 
     @Override
     public boolean isEnabled() {
-        return false;
+        return !gcapi || Config.instance.sandStoneEnabled;
+    }
+
+    @Override
+    public int getTexture(int side, int meta) {
+        return -1;
     }
 }

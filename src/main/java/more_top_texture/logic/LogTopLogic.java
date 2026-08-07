@@ -12,17 +12,22 @@ public class LogTopLogic extends BaseLogic{
 
     @Override
     public int getTexture(BlockView view, int x, int y, int z, int side) {
-        if(side <= 1) {
-            switch (view.getBlockMeta(x, y, z)) {
-                case 1: return MoreTexture.spruceTexture;
-                case 2: return MoreTexture.birchTexture;
-            }
-        }
-        return -1;
+        return getTexture(side, view.getBlockMeta(x, y, z));
     }
 
     @Override
     public boolean isEnabled() {
         return !gcapi || Config.instance.woodEnabled;
+    }
+
+    @Override
+    public int getTexture(int side, int meta) {
+        if(side <= 1) {
+            switch (meta) {
+                case 1: return MoreTexture.spruceTexture;
+                case 2: return MoreTexture.birchTexture;
+            }
+        }
+        return -1;
     }
 }

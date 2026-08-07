@@ -253,4 +253,9 @@ public class GlassLogic extends BaseLogic {
     public boolean isEnabled() {
         return !gcapi || Config.instance.glassEnabled;
     }
+
+    @Override
+    public int getTexture(int side, int meta) {
+        return -1;
+    }
 }

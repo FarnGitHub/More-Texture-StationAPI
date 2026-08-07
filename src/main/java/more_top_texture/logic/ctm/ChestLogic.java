@@ -32,4 +32,9 @@ public class ChestLogic extends BaseLogic {
     public boolean isEnabled() {
         return !gcapi || Config.instance.chestEnabled;
     }
+
+    @Override
+    public int getTexture(int side, int meta) {
+        return -1;
+    }
 }

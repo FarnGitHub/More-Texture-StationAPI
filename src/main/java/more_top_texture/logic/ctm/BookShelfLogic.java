@@ -71,4 +71,9 @@ public class BookShelfLogic extends BaseLogic {
     public boolean isEnabled() {
         return !gcapi || Config.instance.bookshelfEnabled;
     }
+
+    @Override
+    public int getTexture(int side, int meta) {
+        return -1;
+    }
 }

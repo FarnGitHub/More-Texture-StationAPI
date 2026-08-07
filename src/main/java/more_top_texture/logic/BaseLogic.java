@@ -19,6 +19,8 @@ public abstract class BaseLogic {
 
     public abstract boolean isEnabled();
 
+    public abstract int getTexture(int side, int meta);
+
     public static final boolean gcapi;
 
     static {

@@ -1,6 +1,6 @@
 package more_top_texture.mixin;
 
-import more_top_texture.atlas.MCPatcherTextureHandler;
+import more_top_texture.atlas.MCPatcherAnimHandler;
 import net.modificationstation.stationapi.api.client.texture.SpriteContents;
 import net.modificationstation.stationapi.api.client.texture.atlas.UnstitchAtlasSource;
 import org.spongepowered.asm.mixin.Final;
@@ -19,7 +19,7 @@ public class SpriteRegionMixin {
 
     @Inject(method="get()Lnet/modificationstation/stationapi/api/client/texture/SpriteContents;", at = @At("HEAD"), cancellable = true)
     private void get(CallbackInfoReturnable<SpriteContents> cir) {
-        SpriteContents mcpatcherTex = MCPatcherTextureHandler.getTex(region.sprite());
+        SpriteContents mcpatcherTex = MCPatcherAnimHandler.getSpriteContent(region.sprite());
         if(mcpatcherTex != null) {
             cir.setReturnValue(mcpatcherTex);
         }
