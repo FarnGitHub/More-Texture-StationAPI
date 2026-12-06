@@ -17,7 +17,7 @@ public class LogTopLogic extends BaseLogic{
 
     @Override
     public boolean isEnabled() {
-        return !gcapi || Config.instance.woodEnabled;
+        return Config.WOODEN_LOG.enabled;
     }
 
     @Override

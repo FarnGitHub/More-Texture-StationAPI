@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(Block.class)
-public abstract class MixinBlock implements CTMBlockImpl {
+public class MixinBlock implements CTMBlockImpl {
 
     @Unique
     BaseLogic ctm_logic = null;

@@ -15,11 +15,11 @@ public class SandStoneLogic extends BaseLogic {
     public int getTexture(BlockView view, int x, int y, int z, int side) {
         if(side <= 1 || !canConnect(view, x, y + 1, z))
             return -1;
-        return CTMAtlas.getTextureIndex(66);
+        return CTMAtlas.getTexture(66);
     }
 
     @Override
     public boolean isEnabled() {
-        return !gcapi || Config.instance.sandStoneEnabled;
+        return Config.SANDSTONE.enabled;
     }
 }

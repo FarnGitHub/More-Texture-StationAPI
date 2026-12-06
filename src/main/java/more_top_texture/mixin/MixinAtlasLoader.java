@@ -1,6 +1,8 @@
 package more_top_texture.mixin;
 
 import more_top_texture.MoreTexture;
+import more_top_texture.atlas.CTMAtlas;
+import more_top_texture.atlas.MCPatcherAtlas;
 import net.modificationstation.stationapi.api.client.texture.atlas.AtlasLoader;
 import net.modificationstation.stationapi.api.client.texture.atlas.AtlasSource;
 import org.spongepowered.asm.mixin.Final;
@@ -21,6 +23,7 @@ public class MixinAtlasLoader {
 
     @Inject(method="<init>", at = @At("RETURN"))
     private void loadSources(CallbackInfo ci) {
-        this.sources.add(MoreTexture.getSource());
+        this.sources.add(new CTMAtlas());
+        this.sources.add(new MCPatcherAtlas());
     }
 }

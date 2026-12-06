@@ -246,12 +246,12 @@ public class GlassLogic extends BaseLogic {
             texture = 57;
         }
 
-        return CTMAtlas.getTextureIndex(texture);
+        return CTMAtlas.getTexture(texture);
     }
 
     @Override
     public boolean isEnabled() {
-        return !gcapi || Config.instance.glassEnabled;
+        return Config.GLASS.enabled;
     }
 
 }

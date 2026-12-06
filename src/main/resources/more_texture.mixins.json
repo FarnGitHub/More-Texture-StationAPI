@@ -6,7 +6,6 @@
   "client": [
     "block.MixinBlock",
     "block.MixinBlockRenderer",
-    "SpriteRegionMixin",
     "MixinAtlasLoader"
   ],
   "injectors": {

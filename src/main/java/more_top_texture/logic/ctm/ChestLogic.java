@@ -16,13 +16,13 @@ public class ChestLogic extends BaseLogic {
         if(side <= 1) {
             boolean[] shouldConnected = new boolean[]{canConnect(view, x - 1, y, z), canConnect(view, x + 1, y, z), canConnect(view, x, y, z + 1), canConnect(view, x, y, z - 1)};
             if(shouldConnected[0]) {
-                return CTMAtlas.getTextureIndex(61);
+                return CTMAtlas.getTexture(61);
             } else if(shouldConnected[1]) {
-                return CTMAtlas.getTextureIndex(60);
+                return CTMAtlas.getTexture(60);
             } else if(shouldConnected[2]) {
-                return CTMAtlas.getTextureIndex(62);
+                return CTMAtlas.getTexture(62);
             } else if(shouldConnected[3]) {
-                return CTMAtlas.getTextureIndex(63);
+                return CTMAtlas.getTexture(63);
             }
         }
         return -1;
@@ -30,6 +30,6 @@ public class ChestLogic extends BaseLogic {
 
     @Override
     public boolean isEnabled() {
-        return !gcapi || Config.instance.chestEnabled;
+        return Config.CHEST.enabled;
     }
 }

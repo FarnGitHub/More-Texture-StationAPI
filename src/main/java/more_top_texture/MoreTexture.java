@@ -12,7 +12,6 @@ import net.modificationstation.stationapi.api.client.event.texture.TextureRegist
 import net.modificationstation.stationapi.api.client.texture.atlas.*;
 import net.modificationstation.stationapi.api.event.init.InitFinishedEvent;
 import net.modificationstation.stationapi.api.mod.entrypoint.Entrypoint;
-import net.modificationstation.stationapi.api.util.Identifier;
 import net.modificationstation.stationapi.api.util.Namespace;
 import net.modificationstation.stationapi.api.util.Null;
 
@@ -25,8 +24,6 @@ public class MoreTexture {
     public static int spruceTexture;
 
     public static int birchTexture;
-
-    public static AtlasSource source;
 
     @EventListener()
     public void registerTextures(TextureRegisterEvent event) {
@@ -45,15 +42,7 @@ public class MoreTexture {
         Block.LOG.ctm_setLogic(new LogTopLogic(Block.LOG));
     }
 
-    public static AtlasSource getSource() {
-        if(source == null) {
-            CTMAtlas.generateRegions();
-            source = new UnstitchAtlasSource(Identifier.of("/ctm.png"), CTMAtlas.getRegions(), 16, 16);
-        }
-        return source;
-    }
-
-    private static int textureIndexOf(ExpandableAtlas atlas, String id) {
+    public static int textureIndexOf(ExpandableAtlas atlas, String id) {
         return atlas.addTexture(NAMESPACE.id(id)).index;
     }
 }

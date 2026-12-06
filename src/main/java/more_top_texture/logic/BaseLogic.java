@@ -1,6 +1,5 @@
 package more_top_texture.logic;
 
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.block.Block;
 import net.minecraft.world.BlockView;
 
@@ -21,11 +20,5 @@ public abstract class BaseLogic {
 
     public int getTexture(int side, int meta) {
         return -1;
-    }
-
-    public static final boolean gcapi;
-
-    static {
-        gcapi = FabricLoader.getInstance().isModLoaded("gcapi3");
     }
 }

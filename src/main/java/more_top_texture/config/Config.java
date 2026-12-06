@@ -1,29 +1,49 @@
 package more_top_texture.config;
 
-import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
-import net.glasslauncher.mods.gcapi3.api.ConfigRoot;
 
-public class Config {
+import net.fabricmc.loader.api.FabricLoader;
 
-    @ConfigRoot(value = "more_texture", visibleName = "More Texture Config")
-    public static final InstanceConfig instance = new InstanceConfig();
+import java.io.File;
+import java.io.FileReader;
+import java.io.PrintWriter;
+import java.util.Properties;
 
-    public static class InstanceConfig {
+@SuppressWarnings("CallToPrintStackTrace")
+public enum Config {
+    CHEST("Connected Double Chest"),
+    GLASS("Connected Glass"),
+    BOOKSHELF("Connected Bookshelf"),
+    SANDSTONE("Connected Sandstone"),
+    WOODEN_LOG("Wooden Log bottom/top");
 
-        @ConfigEntry(name = "Double Chest Top/Bottom Texture")
-        public Boolean chestEnabled = true;
+    public static final File configFile = FabricLoader.getInstance().getConfigDir().resolve("more_texture.cfg").toFile();
 
-        @ConfigEntry(name = "Connected Glasses")
-        public Boolean glassEnabled = true;
+    public final String displayName;
+    public boolean enabled = true;
 
-        @ConfigEntry(name = "Connected Bookshelf")
-        public Boolean bookshelfEnabled = true;
+    Config(String displayName) {
+        this.displayName = displayName;
+    }
 
-        @ConfigEntry(name = "Connected SandStone")
-        public Boolean sandStoneEnabled = true;
+    public static void save() {
+        try(PrintWriter writer = new PrintWriter(configFile)) {
+           for(Config c : values())
+               writer.println(c.name() + "=" + c.enabled);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
-        @ConfigEntry(name = "Spruce And Birch Top/Bottom Texture")
-        public Boolean woodEnabled = true;
+    static {
+        if(!configFile.exists()) save();
 
+        Properties prop = new Properties();
+        try(FileReader reader = new FileReader(configFile)) {
+            prop.load(reader);
+            for(Config c : values())
+                c.enabled = prop.getProperty(c.name(), "true").equalsIgnoreCase("true");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
