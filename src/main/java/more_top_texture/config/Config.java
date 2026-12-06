@@ -10,11 +10,11 @@ import java.util.Properties;
 
 @SuppressWarnings("CallToPrintStackTrace")
 public enum Config {
-    CHEST("Connected Double Chest"),
+    CHEST("Connected Double Chest bottom/top"),
     GLASS("Connected Glass"),
     BOOKSHELF("Connected Bookshelf"),
     SANDSTONE("Connected Sandstone"),
-    WOODEN_LOG("Wooden Log bottom/top");
+    WOODEN_LOG("Birch and Spruce bottom/top");
 
     public static final File configFile = FabricLoader.getInstance().getConfigDir().resolve("more_texture.cfg").toFile();
 

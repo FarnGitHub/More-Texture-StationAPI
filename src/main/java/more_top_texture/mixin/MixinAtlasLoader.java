@@ -23,7 +23,7 @@ public class MixinAtlasLoader {
 
     @Inject(method="<init>", at = @At("RETURN"))
     private void loadSources(CallbackInfo ci) {
-        this.sources.add(new CTMAtlas());
-        this.sources.add(new MCPatcherAtlas());
+        this.sources.add(CTMAtlas.INSTANCE);
+        this.sources.add(MCPatcherAtlas.INSTANCE);
     }
 }

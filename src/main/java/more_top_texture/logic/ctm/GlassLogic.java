@@ -7,8 +7,8 @@ import net.minecraft.block.Block;
 import net.minecraft.world.BlockView;
 
 public class GlassLogic extends BaseLogic {
-    public GlassLogic(Block block) {
-        super(block);
+    public GlassLogic() {
+        super(Block.GLASS);
     }
 
     @Override
@@ -246,7 +246,7 @@ public class GlassLogic extends BaseLogic {
             texture = 57;
         }
 
-        return CTMAtlas.getTexture(texture);
+        return CTMAtlas.INSTANCE.getTexture(texture);
     }
 
     @Override

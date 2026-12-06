@@ -4,19 +4,21 @@ import net.minecraft.block.Block;
 import net.minecraft.world.BlockView;
 
 public abstract class BaseLogic {
-    Block block;
+    protected Block block;
 
     public BaseLogic(Block block) {
         this.block = block;
     }
 
+    public abstract boolean isEnabled();
+
     public boolean canConnect(BlockView view, int x, int y, int z) {
         return view.getBlockId(x, y, z) == block.id;
     }
 
-    public abstract int getTexture(BlockView view, int x, int y, int z, int side);
-
-    public abstract boolean isEnabled();
+    public int getTexture(BlockView view, int x, int y, int z, int side) {
+        return getTexture(side, view.getBlockMeta(x, y, z));
+    }
 
     public int getTexture(int side, int meta) {
         return -1;

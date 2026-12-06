@@ -18,10 +18,13 @@ import java.util.Map;
 import java.util.Optional;
 
 public class MCPatcherAtlas implements AtlasSource {
+    public static final MCPatcherAtlas INSTANCE = new MCPatcherAtlas();
+
     private final AtlasSourceType TYPE = new AtlasSourceType(MapCodec.unit(MCPatcherAtlas::new));
     private final Map<Identifier, String> ID_TO_PATH = new Reference2ObjectOpenHashMap<>();
+    private final AnimationResourceMetadata DATA = new AnimationResourceMetadata(List.of(), -1, -1, 1, false);
 
-    public MCPatcherAtlas() {
+    private MCPatcherAtlas() {
         ID_TO_PATH.put(Identifier.of("block/lava_still"), "/custom_lava_still.png");
         ID_TO_PATH.put(Identifier.of("block/lava_flow"),"/custom_lava_flowing.png");
         ID_TO_PATH.put(Identifier.of("block/water_still"), "/custom_water_still.png");
@@ -44,10 +47,9 @@ public class MCPatcherAtlas implements AtlasSource {
         return TYPE;
     }
 
-    static class MCPatcherSpriteRegion implements SpriteRegion {
+    class MCPatcherSpriteRegion implements SpriteRegion {
         private final Identifier id;
         private final Resource resource;
-        private static final AnimationResourceMetadata DATA = new AnimationResourceMetadata(List.of(), -1, -1, 1, false);
 
         public MCPatcherSpriteRegion(Identifier id, Resource resource) {
             this.id = id;

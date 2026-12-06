@@ -3,16 +3,10 @@ package more_top_texture.logic;
 import more_top_texture.MoreTexture;
 import more_top_texture.config.Config;
 import net.minecraft.block.Block;
-import net.minecraft.world.BlockView;
 
-public class LogTopLogic extends BaseLogic{
-    public LogTopLogic(Block block) {
-        super(block);
-    }
-
-    @Override
-    public int getTexture(BlockView view, int x, int y, int z, int side) {
-        return getTexture(side, view.getBlockMeta(x, y, z));
+public class WoodenLogLogic extends BaseLogic{
+    public WoodenLogLogic() {
+        super(Block.LOG);
     }
 
     @Override

@@ -30,16 +30,16 @@ public class MoreTexture {
         ExpandableAtlas atlas = Atlases.getTerrain();
         spruceTexture = textureIndexOf(atlas, "block/log_spruce_top");
         birchTexture = textureIndexOf(atlas, "block/log_birch_top");
-        CTMAtlas.registerTextures();
+        CTMAtlas.INSTANCE.registerTextures();
     }
 
     @EventListener
     public void registerCTM(InitFinishedEvent event) {
-        Block.GLASS.ctm_setLogic(new GlassLogic(Block.GLASS));
-        Block.CHEST.ctm_setLogic(new ChestLogic(Block.CHEST));
-        Block.BOOKSHELF.ctm_setLogic(new BookShelfLogic(Block.BOOKSHELF));
-        Block.SANDSTONE.ctm_setLogic(new SandStoneLogic(Block.SANDSTONE));
-        Block.LOG.ctm_setLogic(new LogTopLogic(Block.LOG));
+        Block.GLASS.ctm_setLogic(new GlassLogic());
+        Block.CHEST.ctm_setLogic(new ChestLogic());
+        Block.BOOKSHELF.ctm_setLogic(new BookShelfLogic());
+        Block.SANDSTONE.ctm_setLogic(new SandStoneLogic());
+        Block.LOG.ctm_setLogic(new WoodenLogLogic());
     }
 
     public static int textureIndexOf(ExpandableAtlas atlas, String id) {

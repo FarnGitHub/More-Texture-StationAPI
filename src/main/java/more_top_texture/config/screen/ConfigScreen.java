@@ -3,12 +3,17 @@ package more_top_texture.config.screen;
 import more_top_texture.config.Config;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.OptionButtonWidget;
+import net.minecraft.client.gui.widget.EntryListWidget;
+import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.resource.language.TranslationStorage;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ConfigScreen extends Screen {
     private final Screen parent;
     protected String title = "More Texture Config";
+    private ConfigEntry entryList;
 
     public ConfigScreen(Screen parent) {
         super();
@@ -19,32 +24,16 @@ public class ConfigScreen extends Screen {
     @Override
     public void init() {
         TranslationStorage var1 = TranslationStorage.getInstance();
-        int id = 0;
-
-        for(Config config : Config.values()) {
-            this.buttons.add(new OptionButtonWidget(config.ordinal(), this.width / 2 - 155 + id % 2 * 160, this.height / 6 + 24 * (id >> 1), getDisplayName(config)));
-            ++id;
-        }
-
-        this.buttons.add(new ButtonWidget(200, this.width / 2 - 100, this.height / 6 + 168, var1.get("gui.done")));
+        this.entryList = new ConfigEntry();
+        this.buttons.add(new ButtonWidget(200, this.width / 2 - 100, this.height - 27, var1.get("gui.done")));
     }
 
     @Override
     protected void buttonClicked(ButtonWidget button) {
         if (button.active) {
-            if (button.id < 100 && button instanceof OptionButtonWidget) {
-                Config config = Config.values()[button.id];
-                config.enabled = !config.enabled;
-                button.text = getDisplayName(config);
-                if(minecraft.world != null) {
-                    minecraft.worldRenderer.reload();
-                }
-            }
-
             if (button.id == 200) {
                 this.minecraft.setScreen(this.parent);
             }
-
         }
     }
 
@@ -55,12 +44,67 @@ public class ConfigScreen extends Screen {
 
     @Override
     public void render(int mouseX, int mouseY, float delta) {
-        this.renderBackground();
-        this.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 20, 16777215);
+        this.entryList.render(mouseX, mouseY, delta);
+        this.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 16, 16777215);
         super.render(mouseX, mouseY, delta);
     }
 
-    private static String getDisplayName(Config config) {
-        return config.displayName + ": " + (config.enabled ? "ON" : "OFF");
+    private class ConfigEntry extends EntryListWidget {
+        private final List<ButtonWidget> buttons = new ArrayList<>();
+        private int mouseX;
+        private int mouseY;
+
+        public ConfigEntry() {
+            super(ConfigScreen.this.minecraft, ConfigScreen.this.width, ConfigScreen.this.height, 32, ConfigScreen.this.height - 35 + 4, 36);
+            for(Config config : Config.values()) {
+                buttons.add(new ButtonWidget(config.ordinal(), ConfigScreen.this.width / 2 - 113, 0,225, 20, getEnabledText(config)));
+            }
+        }
+
+        @Override
+        protected int getEntryCount() {
+            return Config.values().length;
+        }
+
+        @Override
+        protected void entryClicked(int index, boolean doubleClick) {
+            ButtonWidget button = buttons.get(index);
+            if(button.isMouseOver(ConfigScreen.this.minecraft, this.mouseX, this.mouseY)) {
+                Config config = Config.values()[index];
+                config.enabled = !config.enabled;
+                button.text = getEnabledText(config);
+            }
+        }
+
+        @Override
+        protected boolean isSelectedEntry(int index) {
+            return false;
+        }
+
+        @Override
+        protected void renderBackground() {
+            ConfigScreen.this.renderBackground();
+        }
+
+        @Override
+        protected void renderEntry(int index, int x, int y, int i, Tessellator tessellator) {
+            Config config = Config.values()[index];
+            String displayText = config.displayName;
+            ConfigScreen.this.textRenderer.draw(displayText, x, y, 14737632);
+            ButtonWidget button = buttons.get(index);
+            button.y = y + 10;
+            button.render(ConfigScreen.this.minecraft, this.mouseX, this.mouseY);
+        }
+
+        public void render(int mouseX, int mouseY, float f) {
+            this.mouseX = mouseX;
+            this.mouseY = mouseY;
+            super.render(mouseX, mouseY, f);
+        }
+
+        private String getEnabledText(Config config) {
+            return config.enabled ? "ON" : "OFF";
+        }
+
     }
 }

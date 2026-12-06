@@ -7,8 +7,8 @@ import net.minecraft.block.Block;
 import net.minecraft.world.BlockView;
 
 public class BookShelfLogic extends BaseLogic {
-    public BookShelfLogic(Block block) {
-        super(block);
+    public BookShelfLogic() {
+        super(Block.BOOKSHELF);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class BookShelfLogic extends BaseLogic {
                 return -1;
         }
 
-        return CTMAtlas.getTexture(texture);
+        return CTMAtlas.INSTANCE.getTexture(texture);
     }
 
     @Override

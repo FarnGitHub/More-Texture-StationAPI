@@ -7,15 +7,15 @@ import net.minecraft.block.Block;
 import net.minecraft.world.BlockView;
 
 public class SandStoneLogic extends BaseLogic {
-    public SandStoneLogic(Block block) {
-        super(block);
+    public SandStoneLogic() {
+        super(Block.SANDSTONE);
     }
 
     @Override
     public int getTexture(BlockView view, int x, int y, int z, int side) {
         if(side <= 1 || !canConnect(view, x, y + 1, z))
             return -1;
-        return CTMAtlas.getTexture(66);
+        return CTMAtlas.INSTANCE.getTexture(66);
     }
 
     @Override

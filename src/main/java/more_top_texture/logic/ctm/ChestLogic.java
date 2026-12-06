@@ -7,23 +7,21 @@ import net.minecraft.block.Block;
 import net.minecraft.world.BlockView;
 
 public class ChestLogic extends BaseLogic {
-    public ChestLogic(Block block) {
-        super(block);
+    public ChestLogic() {
+        super(Block.CHEST);
     }
 
     @Override
     public int getTexture(BlockView view, int x, int y, int z, int side) {
         if(side <= 1) {
-            boolean[] shouldConnected = new boolean[]{canConnect(view, x - 1, y, z), canConnect(view, x + 1, y, z), canConnect(view, x, y, z + 1), canConnect(view, x, y, z - 1)};
-            if(shouldConnected[0]) {
-                return CTMAtlas.getTexture(61);
-            } else if(shouldConnected[1]) {
-                return CTMAtlas.getTexture(60);
-            } else if(shouldConnected[2]) {
-                return CTMAtlas.getTexture(62);
-            } else if(shouldConnected[3]) {
-                return CTMAtlas.getTexture(63);
-            }
+            if(canConnect(view, x - 1, y, z))
+                return CTMAtlas.INSTANCE.getTexture(61);
+            else if(canConnect(view, x + 1, y, z))
+                return CTMAtlas.INSTANCE.getTexture(60);
+            else if(canConnect(view, x, y, z + 1))
+                return CTMAtlas.INSTANCE.getTexture(62);
+            else if(canConnect(view, x, y, z - 1))
+                return CTMAtlas.INSTANCE.getTexture(63);
         }
         return -1;
     }
